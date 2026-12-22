@@ -199,3 +199,17 @@ Reflecting on the project journey, we've gained insights that contribute to ongo
 - For the frontend code repository, visit [Frontend Code Repository](https://github.com/suman1406/QuickAttendance_Frontend).
 
 ---
+
+## Developer overview
+
+This Node.js/Express API provides the backend for the [QuickAttendance Flutter client](https://github.com/suman1406/QuickAttendance_Frontend). This is a collaborative academic project.
+
+- `index.js`: server entry and networking setup; `routes/userRoute.js`: API routes.
+- `controller/`: authentication, user/student, class/course/department/slot, links and attendance operations.
+- `schema/reInitDatabase.js` and connection files: database configuration and schema utilities.
+- `middleware/` and `mail/`: authentication token/OTP and notification logic.
+- MySQL via `mysql2`; Express, dotenv, PASETO and Nodemailer dependencies.
+
+For a local demonstration, install dependencies with `npm install`, configure a dedicated local development database and mail/test configuration according to the connection and environment-variable references, then run `node index.js`. Do not execute database reinitialization against a shared or live database. The manifest's `npm test` command currently launches the server rather than an automated test suite. Ngrok integration is optional deployment support; do not expose a development API or real learner records through a public tunnel.
+
+Before using the system with actual student data, verify authorization, data retention and consent, access logging, database permissions and deployment security. Use synthetic attendance records for public demonstrations.
