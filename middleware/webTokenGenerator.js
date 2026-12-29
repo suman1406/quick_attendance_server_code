@@ -1,8 +1,7 @@
 const paseto = require('paseto');
 const {V4: {sign}} = paseto;
 const fs = require('fs');
-const secret_key = "[REDACTED-HISTORICAL-CREDENTIAL]"
-
+const secret_key = require('./tokenBinding')('web');
 async function createToken(data) {
     data.secret_key = secret_key;
     const private_key = fs.readFileSync('./RSA/private_key.pem');
