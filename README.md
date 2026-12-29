@@ -199,3 +199,9 @@ Reflecting on the project journey, we've gained insights that contribute to ongo
 - For the frontend code repository, visit [Frontend Code Repository](https://github.com/suman1406/QuickAttendance_Frontend).
 
 ---
+
+### Server token security configuration
+
+Set a fresh, randomly generated **TOKEN_BINDING_SECRET** (at least 32 characters) in the server environment or an ignored local \`.env\` file. Do not reuse any previously published value, commit the secret, or provide it to client apps. All server processes for the deployment must use the same securely provisioned value. The existing separate PASETO signing keys are provisioned securely outside Git. Previously issued tokens will no longer validate after the updated server is deployed; users must authenticate again.
+
+Run \`node tests/token-security.test.js\` to verify purpose binding and signing/verification with temporary test keys.
