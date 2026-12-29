@@ -1,8 +1,7 @@
 const paseto = require('paseto');
 const { V4: { verify } } = paseto;
 const fs = require('fs');
-const secret_key = "[REDACTED-HISTORICAL-CREDENTIAL]"
-
+const secret_key = require('./tokenBinding')('otp');
 async function otpTokenValidator(req, res, next) {
     const tokenHeader = req.headers.authorization;
     const token = tokenHeader && tokenHeader.split(' ')[1];
